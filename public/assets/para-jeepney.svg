@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="230" viewBox="0 0 560 230" fill="none">
+  <path d="M26 43h377l17 8H22z" fill="#25212C"/>
+  <path d="M43 22v20m41-20v20m260-20v20m43-20v20M37 23h356" stroke="#98959D" stroke-width="5"/>
+  <path d="M18 56q0-14 17-14h355q17 0 25 14l13 17H18z" fill="#F8F5EF" stroke="#25212C" stroke-width="3"/>
+  <path d="M28 53h372M24 65h387" stroke="#B9B7BF" stroke-width="3"/>
+  <path d="M23 75h385l26 53 88 11 19 38-6 15H20z" fill="#4200A8" stroke="#25212C" stroke-width="3"/>
+  <path d="M23 145h403l98 8 7 9H23z" fill="#F3CB35"/>
+  <path d="M23 169h508M23 177h508" stroke="#D4D0D7" stroke-width="3"/>
+  <path d="M29 79h36v102H29z" fill="#F8F5EF" stroke="#C9C6CD" stroke-width="5"/>
+  <path d="M34 86h25v58H34z" fill="#282336"/>
+  <path d="M34 151h25m-25 9h25m-25 10h25" stroke="#98959D" stroke-width="3"/>
+  <g fill="#282336" stroke="#D4D0D7" stroke-width="5">
+    <path d="M78 81h49v47H78z"/>
+    <path d="M139 81h49v47h-49z"/>
+    <path d="M200 81h49v47h-49z"/>
+    <path d="M261 81h49v47h-49z"/>
+    <path d="M322 81h49v47h-49z"/>
+    <path d="M386 81h17l22 47h-39z"/>
+  </g>
+  <path d="M78 113h293" stroke="#98959D" stroke-width="3"/>
+  <path d="m87 87 16 0-18 20m63-20h16l-18 20m63-20h16l-18 20m63-20h16l-18 20m63-20h16l-18 20" stroke="#F8F5EF" stroke-opacity=".14" stroke-width="4"/>
+  <path d="M377 78v108m50-51h-42m9 7h12" stroke="#C9C6CD" stroke-width="3"/>
+  <path d="M428 130h84l9 8h-91z" fill="#6E39BA"/>
+  <path d="m528 148 9 21-14 1-4-22z" fill="#F8F5EF" stroke="#C9C6CD" stroke-width="3"/>
+  <path d="M539 171v16h-13v-16z" fill="#25212C"/>
+  <path d="M530 174h8m-8 5h8m-8 5h8" stroke="#D4D0D7" stroke-width="2"/>
+  <path d="M14 189h526v9H14z" fill="#C9C6CD" stroke="#25212C" stroke-width="2"/>
+  <path d="M77 194a44 44 0 0 1 88 0m254 0a44 44 0 0 1 88 0" fill="#25212C" stroke="#D4D0D7" stroke-width="6"/>
+  <g fill="#25212C" stroke="#17131E" stroke-width="3">
+    <circle cx="121" cy="192" r="32"/>
+    <circle cx="463" cy="192" r="32"/>
+  </g>
+  <g fill="#C9C6CD" stroke="#7D7886" stroke-width="4">
+    <circle cx="121" cy="192" r="18"/>
+    <circle cx="463" cy="192" r="18"/>
+  </g>
+  <g fill="#7D7886"><circle cx="121" cy="192" r="6"/><circle cx="463" cy="192" r="6"/></g>
+  <path d="M425 93h15v27h-10m10-9h11V96" stroke="#C9C6CD" stroke-width="3"/>
+  <rect x="174" y="47" width="139" height="20" rx="2" fill="#4200A8"/>
+  <text x="243" y="61" fill="#F8F5EF" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" letter-spacing="2">PARA SA LAHAT</text>
+  <text x="241" y="164" fill="#4200A8" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="4">PARA</text>
+  <rect x="334" y="180" width="55" height="12" rx="1" fill="#F8F5EF"/>
+  <text x="361" y="189" fill="#25212C" text-anchor="middle" font-family="sans-serif" font-size="7" font-weight="700" letter-spacing="1">PARA PH</text>
+</svg>

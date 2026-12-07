@@ -1,0 +1,993 @@
+/* The route, carriage, and jeepney share PARA's tokens, not a repeated card layout. */
+:root {
+  --warm-white: #f8f5ef;
+  --signage-yellow: #f3cb35;
+  --street-charcoal: #25212c;
+}
+
+.hero-signage {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  border-left: 3px solid var(--signage-yellow);
+  padding-left: 12px;
+}
+
+.how-section {
+  overflow: visible;
+}
+
+.journey-scroll {
+  height: 340svh;
+  position: relative;
+  margin: 36px 0 72px;
+  background: var(--warm-white);
+  border-top: 1px solid #d9d0c3;
+  border-bottom: 1px solid #d9d0c3;
+}
+
+.journey-viewport {
+  height: calc(100svh - 96px);
+  min-height: 560px;
+  max-height: 950px;
+  position: sticky;
+  top: 96px;
+  padding: 28px 34px 20px;
+  display: grid;
+  grid-template-rows: 1px 194px minmax(190px, 1fr) 58px 12px;
+  row-gap: 14px;
+}
+
+.journey-topline,
+.journey-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #675d6e;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.journey-copy {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  height: 194px;
+  margin-top: 0;
+}
+
+.journey-copy-transition {
+  animation: journey-copy-in 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes journey-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.journey-stage-number {
+  color: var(--purple);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-top: 3px solid var(--purple);
+  padding-top: 16px;
+  align-self: start;
+}
+
+.journey-filipino {
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.journey-copy h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  max-width: 650px;
+}
+
+.journey-copy h3 + p {
+  max-width: 520px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #655b6c;
+  margin-top: 14px;
+}
+
+.journey-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+}
+
+.journey-scene circle {
+  transition:
+    fill 260ms ease,
+    stroke-width 260ms ease;
+}
+
+.journey-stepper {
+  position: relative;
+  height: 58px;
+  border-top: 2px solid #dbd4ca;
+}
+
+.journey-stages {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+  padding: 0;
+  height: 58px;
+  margin: 0;
+}
+
+.journey-progress {
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--purple);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.journey-stages li {
+  padding-top: 15px;
+  color: #7d7266;
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.journey-stages li.reached {
+  color: var(--purple);
+}
+
+.journey-stages li[aria-current] {
+  color: var(--purple);
+}
+
+.journey-stages li span {
+  font-size: 13px;
+}
+
+.journey-footer {
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+.journey-reduced {
+  height: auto;
+}
+
+.journey-reduced .journey-viewport {
+  position: static;
+  height: auto;
+  max-height: none;
+}
+
+.journey-reduced .journey-scene {
+  min-height: 250px;
+}
+
+.journey-static-stages article {
+  padding: 24px 0;
+  border-top: 1px solid #d9d0c3;
+}
+
+.journey-static-stages article:first-child {
+  margin-top: 25px;
+}
+
+.journey-static-stages h3 {
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.journey-static-stages p {
+  color: #655b6c;
+  font-size: 14px;
+  max-width: 650px;
+}
+
+.train-interior {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  min-height: 660px;
+  margin: 0 0 0 -5.3vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background: #e8e1d6;
+  overflow: hidden;
+}
+
+.train-illustration {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 49.8%, #b8acc6 49.8% 50.2%, transparent 50.2%),
+    linear-gradient(#f8f5ef 0 14%, #ddd4c7 14% 16%, #f1ece3 16% 78%, #d4c8ba 78%);
+}
+
+.train-illustration::before {
+  content: "";
+  position: absolute;
+  inset: 12% 4% 8%;
+  border: 5px solid var(--street-charcoal);
+  border-radius: 52px 52px 8px 8px;
+  box-shadow:
+    inset 0 0 0 9px #c8bdce,
+    0 12px 0 var(--purple);
+}
+
+.train-ceiling {
+  position: absolute;
+  top: 6%;
+  left: 14%;
+  right: 14%;
+  height: 8px;
+  background: var(--street-charcoal);
+}
+
+.train-ceiling i {
+  position: absolute;
+  top: 5px;
+  width: 34px;
+  height: 46px;
+  border: 5px solid var(--purple);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+}
+
+.train-ceiling i:nth-child(1) {
+  left: 7%;
+}
+
+.train-ceiling i:nth-child(2) {
+  left: 31%;
+}
+
+.train-ceiling i:nth-child(3) {
+  right: 31%;
+}
+
+.train-ceiling i:nth-child(4) {
+  right: 7%;
+}
+
+.train-side-window {
+  position: absolute;
+  top: 24%;
+  bottom: 20%;
+  width: 23%;
+  border: 5px solid var(--street-charcoal);
+  background: linear-gradient(145deg, transparent 42%, #ffffff80 42% 48%, transparent 48%), #cfc3dd;
+}
+
+.train-side-window::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 11%;
+  height: 12px;
+  background: var(--transit-coral, #e66d4f);
+}
+
+.train-side-window-left {
+  left: 7%;
+  transform: skewY(2deg);
+}
+
+.train-side-window-right {
+  right: 7%;
+  transform: skewY(-2deg);
+}
+
+.train-door-frame {
+  position: absolute;
+  top: 18%;
+  bottom: 14%;
+  left: 32%;
+  right: 32%;
+  border: 6px solid var(--street-charcoal);
+  border-radius: 28px 28px 4px 4px;
+  background: #bda9d3;
+  box-shadow: inset 0 0 0 10px #e6dfea;
+}
+
+.train-door-frame span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  background: var(--street-charcoal);
+  transform: translateX(-50%);
+}
+
+.train-pole {
+  position: absolute;
+  top: 16%;
+  bottom: 8%;
+  width: 10px;
+  border: 3px solid var(--street-charcoal);
+  border-radius: 10px;
+  background: var(--signage-yellow);
+}
+
+.train-pole-left {
+  left: 3%;
+}
+
+.train-pole-right {
+  right: 3%;
+}
+
+.train-floor-lines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -17%;
+  height: 34%;
+  border-top: 5px solid var(--street-charcoal);
+  background: repeating-linear-gradient(
+    104deg,
+    #d7cec2 0 3px,
+    #f8f5ef 3px 13%,
+    #c9bdaf 13% calc(13% + 3px)
+  );
+}
+
+.train-destination {
+  background: var(--signage-yellow);
+  color: var(--street-charcoal);
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: 3px solid var(--street-charcoal);
+  box-shadow: 6px 6px 0 var(--purple);
+}
+
+.train-destination span {
+  color: var(--purple);
+  margin-right: 15px;
+}
+
+.train-information {
+  color: #fffdf8;
+  background: #27153d;
+  border: 4px solid var(--purple);
+  width: min(640px, 64%);
+  padding: clamp(24px, 3vw, 44px);
+  box-shadow: 12px 12px 0 var(--signage-yellow);
+}
+
+.train-kicker {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--signage-yellow);
+}
+
+.train-intro {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(28px, 3.1vw, 46px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  margin-top: 18px;
+}
+
+.train-intro em {
+  font-style: normal;
+  color: #d4c0f2;
+}
+
+.train-perspectives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 23px 0;
+  border-top: 1px solid #ffffff30;
+  border-bottom: 1px solid #ffffff30;
+}
+
+.train-perspectives button {
+  min-height: 44px;
+  font-size: 11px;
+  color: #d4c9e0;
+  border-bottom: 2px solid transparent;
+}
+
+.train-perspectives button[aria-pressed="true"] {
+  color: var(--signage-yellow);
+  border-color: var(--signage-yellow);
+}
+
+.train-perspective {
+  min-height: 178px;
+}
+
+.train-perspective-transition {
+  animation: train-copy-in 360ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes train-copy-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.train-perspective > span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #c7b6d8;
+}
+
+.train-perspective h3 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin: 10px 0;
+}
+
+.train-perspective p {
+  font-size: 14px;
+  max-width: 460px;
+  color: #e1d9e9;
+}
+
+.train-note {
+  display: block;
+  font-size: 10px;
+  color: #c8b9d6;
+  margin-top: 22px;
+}
+
+.train-bottom {
+  position: absolute;
+  bottom: 22px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  color: #fffdf8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-section {
+  padding: 80px 0 0;
+  background: linear-gradient(to bottom, #f7f5ec 0%, #f8f7f4 55%, #f8f7fc 100%);
+}
+
+.about-transition-label {
+  padding: 0 5.3% 56px;
+}
+
+.about-transition-label .eyebrow {
+  color: #4c00b0;
+}
+
+.digital-jeepney {
+  background: var(--purple);
+  border: 3px solid var(--street-charcoal);
+  border-bottom: 0;
+  margin: 0 3%;
+  border-radius: 48px 65px 0 0;
+  padding-top: 9px;
+}
+
+.digital-jeepney .jeepney-roof {
+  background: var(--warm-white);
+  color: var(--purple);
+  border-radius: 36px 52px 0 0;
+  border-bottom: 8px solid var(--signage-yellow);
+  box-shadow: none;
+  padding: 20px 28px;
+}
+
+.digital-jeepney .jeepney-roof .logo {
+  filter: brightness(0) saturate(100%) invert(13%) sepia(98%) saturate(5451%) hue-rotate(266deg)
+    brightness(65%) contrast(137%);
+}
+
+.jeepney-roof h2 {
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+.jeepney-roof nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jeepney-roof nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jeepney-routeboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f8f5ef;
+  padding: 20px 28px 0;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.digital-jeepney .jeepney-windows {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 24px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.digital-jeepney .about-window {
+  color: var(--warm-white);
+  background: #292330;
+  border: 5px solid #c1bdc8;
+  border-radius: 7px 7px 2px 2px;
+  box-shadow: none;
+  padding: 18px 12px 12px;
+  min-height: 242px;
+  transform: none;
+}
+
+.digital-jeepney .about-window:hover,
+.digital-jeepney .about-window.about-open {
+  border-color: var(--signage-yellow);
+  background: #35224f;
+}
+
+.digital-jeepney .about-window > .eyebrow {
+  color: #cab9e0;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.digital-jeepney .about-window h3 {
+  font-size: clamp(17px, 1.65vw, 25px);
+  letter-spacing: -0.5px;
+  margin: 26px 0 12px;
+}
+
+.digital-jeepney .about-window p {
+  color: #e1d8eb;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.digital-jeepney .about-window-bottom {
+  color: #f3cb35;
+  border-color: #85778f;
+  font-size: 10px;
+  gap: 5px;
+}
+
+.digital-jeepney .jeepney-stripe {
+  background: var(--signage-yellow);
+  color: #30203f;
+  border-top: 4px solid var(--warm-white);
+  border-bottom: 4px solid var(--warm-white);
+  gap: 4%;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  padding: 6px 24px;
+  flex-wrap: wrap;
+}
+
+.digital-jeepney .jeepney-stripe a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.digital-jeepney .jeepney-stripe svg {
+  color: currentColor;
+}
+
+.digital-jeepney .jeepney-base {
+  background: var(--purple);
+  height: auto;
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: 32% 1fr auto;
+  gap: 25px;
+  padding: 30px;
+  align-items: start;
+  border-bottom: 12px solid #bcb8c1;
+}
+
+.about-information {
+  grid-column: 2 / 4;
+  background: var(--warm-white);
+  color: #34233f;
+  padding: 24px;
+  min-height: 175px;
+  border: 2px solid var(--street-charcoal);
+}
+
+.about-information .eyebrow {
+  font-size: 9px;
+  color: var(--purple);
+}
+
+.about-information h3 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  margin: 10px 0;
+}
+
+.about-information p {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+.jeepney-purpose {
+  grid-column: 2;
+  color: var(--warm-white);
+}
+
+.jeepney-purpose h3 {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  max-width: 450px;
+}
+
+.jeepney-purpose p {
+  font-size: 11px;
+  color: #dbc8f3;
+  margin-top: 10px;
+}
+
+.digital-jeepney .wheel {
+  top: auto;
+  bottom: -95px;
+  left: 5%;
+  width: 28%;
+  height: 285px;
+  border: 10px solid #c1bdc8;
+  border-radius: 160px 160px 0 0;
+  background: var(--warm-white);
+}
+
+.digital-jeepney .wheel > div {
+  width: 185px;
+  height: 185px;
+  background: #c1bdc8;
+  border: 30px solid var(--street-charcoal);
+  box-shadow: inset 0 0 0 8px #797180;
+  margin-top: 0;
+}
+
+.digital-jeepney .license-plate {
+  grid-column: 3;
+  background: var(--warm-white);
+  color: var(--purple);
+  border: 3px solid var(--street-charcoal);
+  transform: none;
+  font-size: 18px;
+}
+
+@media (max-width: 1100px) {
+  .journey-viewport {
+    top: 82px;
+    height: calc(100svh - 82px);
+  }
+  .digital-jeepney .jeepney-windows {
+    gap: 8px;
+    padding: 20px 12px;
+  }
+  .digital-jeepney .about-window {
+    padding: 16px 9px 12px;
+    border-width: 4px;
+  }
+  .digital-jeepney .about-window > .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+  .digital-jeepney .about-window p {
+    font-size: 11px;
+  }
+  .digital-jeepney .jeepney-base {
+    grid-template-columns: 28% 1fr auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .journey-scroll {
+    margin: 20px -2% 45px;
+    height: 300svh;
+  }
+  .journey-viewport {
+    top: 76px;
+    height: calc(100svh - 76px);
+    min-height: 540px;
+    padding: 22px 18px;
+    grid-template-rows: 1px 238px minmax(150px, 1fr) 65px 12px;
+    row-gap: 10px;
+  }
+  .journey-topline {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .journey-topline > span:last-child {
+    display: none;
+  }
+  .journey-copy {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    height: 238px;
+    margin-top: 0;
+  }
+  .journey-stage-number {
+    padding-top: 12px;
+    font-size: 10px;
+  }
+  .journey-copy h3 {
+    font-size: 28px;
+    max-width: 450px;
+  }
+  .journey-copy h3 + p {
+    font-size: 16px;
+  }
+  .journey-scene {
+    width: calc(100% + 30px);
+    margin: 0 -15px;
+    min-height: 150px;
+  }
+  .journey-stages {
+    margin-bottom: 20px;
+  }
+  .journey-stages li {
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    padding-top: 10px;
+  }
+  .journey-footer {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+  .journey-footer span {
+    max-width: 50%;
+  }
+  .journey-footer span:last-child {
+    text-align: right;
+  }
+  .journey-reduced {
+    height: auto;
+  }
+  .train-interior {
+    margin-left: -6vw;
+    min-height: 730px;
+  }
+  .train-illustration::before {
+    inset: 10% 3% 6%;
+    border-radius: 34px 34px 6px 6px;
+  }
+  .train-ceiling {
+    left: 9%;
+    right: 9%;
+  }
+  .train-ceiling i:nth-child(2),
+  .train-ceiling i:nth-child(3) {
+    display: none;
+  }
+  .train-side-window {
+    width: 30%;
+  }
+  .train-side-window-left {
+    left: 5%;
+  }
+  .train-side-window-right {
+    right: 5%;
+  }
+  .train-door-frame {
+    left: 24%;
+    right: 24%;
+  }
+  .train-information {
+    width: 80%;
+    padding: 24px 20px;
+  }
+  .train-intro {
+    font-size: clamp(26px, 6.8vw, 40px);
+    letter-spacing: -1px;
+  }
+  .train-destination {
+    padding: 9px 12px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .train-perspectives {
+    gap: 0 14px;
+    margin: 20px 0;
+  }
+  .train-perspectives button {
+    font-size: 11px;
+  }
+  .train-perspective {
+    min-height: 224px;
+  }
+  .train-perspective h3 {
+    font-size: 22px;
+  }
+  .train-perspective p {
+    font-size: 13px;
+  }
+  .train-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .about-section {
+    padding-top: 45px;
+  }
+  .about-transition-label {
+    padding: 0 6% 42px;
+  }
+  .digital-jeepney {
+    margin: 0 4%;
+    border-radius: 34px 40px 0 0;
+  }
+  .digital-jeepney .jeepney-roof {
+    border-radius: 24px 29px 0 0;
+    padding: 14px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jeepney-roof h2 {
+    font-size: 21px;
+  }
+  .jeepney-roof nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    border-top: 1px solid #d5c8e5;
+  }
+  .jeepney-routeboard {
+    padding: 16px 16px 0;
+    flex-direction: column;
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+  .digital-jeepney .jeepney-windows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 20px 14px;
+  }
+  .digital-jeepney .about-window {
+    min-height: 205px;
+    padding: 16px 12px 12px;
+  }
+  .digital-jeepney .about-window h3 {
+    font-size: 20px;
+    margin-top: 20px;
+  }
+  .digital-jeepney .about-window p {
+    font-size: 12px;
+  }
+  .digital-jeepney .jeepney-stripe {
+    justify-content: flex-start;
+    gap: 0 15px;
+    padding: 12px 16px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .digital-jeepney .jeepney-stripe strong {
+    width: 100%;
+    font-size: 10px;
+  }
+  .digital-jeepney .jeepney-base {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px 160px;
+    gap: 20px;
+    min-height: 490px;
+  }
+  .about-information {
+    min-height: 220px;
+    width: 100%;
+    padding: 20px;
+  }
+  .about-information h3 {
+    font-size: 22px;
+  }
+  .about-information p {
+    font-size: 13px;
+  }
+  .digital-jeepney .wheel {
+    width: 170px;
+    height: 180px;
+    left: -8px;
+    bottom: -30px;
+    border-width: 7px;
+  }
+  .digital-jeepney .wheel > div {
+    width: 130px;
+    height: 130px;
+    border-width: 23px;
+    margin-top: 30px;
+  }
+  .digital-jeepney .license-plate {
+    position: absolute;
+    bottom: 25px;
+    right: 12px;
+    padding: 8px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 360px) {
+  .digital-jeepney .about-window {
+    padding: 14px 9px 12px;
+  }
+  .digital-jeepney .about-window h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 761px) {
+  .journey-viewport {
+    min-height: 0;
+    padding-top: 15px;
+  }
+  .journey-copy {
+    margin-top: 0;
+  }
+  .journey-copy h3 {
+    font-size: 40px;
+  }
+  .journey-stages {
+    margin: 0;
+  }
+}
